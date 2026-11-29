@@ -20,7 +20,7 @@ Use the manual route from the live docs. Do not paste install steps from memory.
 | Vite plugin (`sentryCloudflareVitePlugin`) | Project already builds with Vite (`@cloudflare/vite-plugin`) | `platforms/javascript/guides/cloudflare` (section "Add the Vite Plugin"), `.../cloudflare/install/vite-plugin` |
 | Plain Wrangler (`withSentry` wrapper) | Wrangler-only build, no Vite | `.../cloudflare/install/wrangler` |
 | Pages Functions (`sentryPagesPlugin`) | Cloudflare Pages `functions/` directory | `.../cloudflare/features/pages` |
-| Hono on Workers (`sentry` middleware) | Hono app; the Hono page shows this path | `.../cloudflare/frameworks/hono` |
+| Hono on Workers (`honoIntegration` / `honoMiddleware`) | Hono app on SDK 11.2.0+; `@sentry/hono` is no longer needed | `.../cloudflare/frameworks/hono` |
 | Astro on Workers | `astro` + `@astrojs/cloudflare`; the unit carries both `platforms/astro` and this module | `.../cloudflare/frameworks/astro` |
 | Source maps | Any build that should upload maps | `.../cloudflare/sourcemaps` (wizard `-i sourcemaps`) |
 
@@ -30,7 +30,7 @@ Wizard: the docs page shows `npx @sentry/wizard@latest -i sourcemaps`, which ins
 - Vite path: the plugin wraps the entry named by `main` and any Durable Object, Workflow or Agents class declared in the wrangler config. An entry already wrapped by hand is left alone. `instrument.server.*` must sit beside the entry: for `main: src/worker/index.ts` the file is `src/worker/instrument.server.ts`, not the project root.
 - Plain path: the module's default export is `withSentry(optionsCallback, handler)`. Each Durable Object, Workflow or Agent class is wrapped with its own `instrument...WithSentry` call and exported under the class name the wrangler binding uses.
 - Pages: `sentryPagesPlugin` must be the first entry of the `onRequest` array in `functions/_middleware.js`. The docs say "Make sure Sentry is the first middleware".
-- Hono: `sentry(app, options)` is added with `app.use(...)` as early as possible, before the routes it should cover.
+- Hono: on `@sentry/cloudflare` 11.2.0+, `honoIntegration` auto-instruments Hono when loaded before the app; for plain Wrangler builds without Vite, add `app.use(Sentry.honoMiddleware(app))` before routes.
 - Astro on Workers (Astro 6.0.0+, `@astrojs/cloudflare` 13+, `@sentry/astro` and `@sentry/cloudflare` 10.40.0+; install both): wrangler `main` points at `./sentry.server.config.ts`, which default-exports `Sentry.withSentry(optionsCallback, handler)` with `handler` imported from `@astrojs/cloudflare/entrypoints/server`. `sentry()` stays in `astro.config.mjs` `integrations`; the browser `Sentry.init` is `sentry.client.config.(ts|js)` using `@sentry/astro`. A `sentry.server.config.ts` that only calls `Sentry.init` and is not the wrangler `main` is the Node guide pasted into a Worker: server errors are not reported. DSN comes from `env.SENTRY_DSN`.
 - Astro 3 to 5 with `@astrojs/cloudflare` 12: `@sentry/astro` detects the adapter and wraps the Worker itself; server config is environment variables only (`SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE`, `SENTRY_RELEASE`, `SENTRY_ENVIRONMENT`), and `sentry.server.config` is not supported. For Pages, the `_middleware.js` route above applies.
 
@@ -111,7 +111,7 @@ For Pages, the docs give no Pages-specific verify step; place the same temporary
 - Pages: `sentryPagesPlugin` comes from the package root (`Sentry.sentryPagesPlugin` in the docs). Research note C1 says a `pages` subpath import does not exist; the fetched page shows only the root export. Where a project cannot add the `onRequest` middleware, the Pages page offers `wrapRequestHandler` from `@sentry/cloudflare/request`.
 - Cloudflare has its own Logs, Traces and Issues (Workers Logs is on by default for new Workers; Traces and Issues are opt-in): read `products/cf-observability` and the policy answer `cloudflare.owner` before proposing Sentry logs or tracing here.
 - Vite plugin: run `vite build` before `wrangler deploy`; use `vite dev` in place of `wrangler dev` (guide, "Add the Vite Plugin").
-- Inference, not on a page: do not wrap `app.fetch` with `withSentry` and also add the Hono `sentry` middleware in one Worker; the docs show each path on its own.
+- Inference, not on a page: if you use `withSentry` on `app.fetch` without `honoMiddleware`, keep one consistent error-handling path; the docs show `honoMiddleware(app)` passing `app` into `withSentry`.
 
 ## Sources
 - https://docs.sentry.io/platforms/javascript/guides/cloudflare.md
@@ -135,7 +135,8 @@ rpcTracePropagationBindings | https://docs.sentry.io/platforms/javascript/guides
 @sentry/cloudflare | https://docs.sentry.io/platforms/javascript/guides/cloudflare/install/wrangler.md
 @sentry/cloudflare/vite | https://docs.sentry.io/platforms/javascript/guides/cloudflare.md
 @sentry/cloudflare/request | https://docs.sentry.io/platforms/javascript/guides/cloudflare/features/pages.md
-@sentry/hono/cloudflare | https://docs.sentry.io/platforms/javascript/guides/cloudflare/frameworks/hono.md
+honoMiddleware | https://docs.sentry.io/platforms/javascript/guides/cloudflare/frameworks/hono.md
+honoIntegration | https://docs.sentry.io/platforms/javascript/guides/cloudflare/frameworks/hono.md
 sentryCloudflareVitePlugin | https://docs.sentry.io/platforms/javascript/guides/cloudflare.md
 autoInstrumentation | https://docs.sentry.io/platforms/javascript/guides/cloudflare/install/vite-plugin.md
 buildTimeInstrumentation | https://docs.sentry.io/platforms/javascript/guides/cloudflare/install/vite-plugin.md

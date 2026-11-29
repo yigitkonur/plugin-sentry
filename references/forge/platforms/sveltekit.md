@@ -119,6 +119,7 @@ Emit one marked error through the real server path, then remove it.
 
 - https://docs.sentry.io/platforms/javascript/guides/sveltekit.md (headings)
 - https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-setup.md
+- https://docs.sentry.io/platforms/javascript/guides/sveltekit/tracing/instrumentation/custom-instrumentation.md
 - https://docs.sentry.io/platforms/javascript/guides/sveltekit/sourcemaps.md
 - https://docs.sentry.io/platforms/javascript/guides/sveltekit/configuration/options.md
 - https://docs.sentry.io/platforms/javascript/guides/sveltekit/migration/v10-to-v11.md
@@ -145,7 +146,7 @@ loadEnv | https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-se
 SENTRY_AUTH_TOKEN | https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-setup.md
 Sentry.logger.info | https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-setup.md
 Sentry.metrics.count | https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-setup.md
-Sentry.startSpan | https://docs.sentry.io/platforms/javascript/guides/sveltekit/manual-setup.md
+Sentry.startSpan | https://docs.sentry.io/platforms/javascript/guides/sveltekit/tracing/instrumentation/custom-instrumentation.md
 autoUploadSourceMaps | https://docs.sentry.io/platforms/javascript/guides/sveltekit/sourcemaps.md
 authToken | https://docs.sentry.io/platforms/javascript/guides/sveltekit/sourcemaps.md
 profileSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/sveltekit/configuration/options.md

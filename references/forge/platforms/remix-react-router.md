@@ -132,7 +132,7 @@ Browser path (optional): the wizard's `/sentry-example-page`, button "Throw Samp
 ```identifiers
 withSentry | https://docs.sentry.io/platforms/javascript/guides/remix.md
 tunnel | https://docs.sentry.io/platforms/javascript/guides/remix.md
-.env.sentry-build-plugin | https://docs.sentry.io/platforms/javascript/guides/remix.md
+.env.sentry-build-plugin | https://docs.sentry.io/platforms/javascript/guides/remix/manual-setup.md
 captureActionFormDataKeys | https://docs.sentry.io/platforms/javascript/guides/remix/manual-setup.md
 wrapHandleErrorWithSentry | https://docs.sentry.io/platforms/javascript/guides/remix/manual-setup.md
 sentryHandleError | https://docs.sentry.io/platforms/javascript/guides/remix/manual-setup.md

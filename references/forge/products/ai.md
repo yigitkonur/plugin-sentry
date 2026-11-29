@@ -80,10 +80,11 @@ Per SDK family. Majors are stated only where the page states them.
 - https://docs.sentry.io/platforms/python/agent-tracing/
 - https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/
 - https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/vercelai/
+- https://docs.sentry.io/platforms/javascript/configuration/options/
 
 ## Identifiers
 ```identifiers
-sendDefaultPii | https://docs.sentry.io/product/agents/privacy/
+sendDefaultPii | https://docs.sentry.io/platforms/javascript/configuration/options/
 dataCollection | https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/
 genAI | https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/
 recordInputs | https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/vercelai/

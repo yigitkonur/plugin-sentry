@@ -105,8 +105,7 @@ reach Sentry).
 
 1. Use the wizard's example component if present, or add a temporary button to a component template whose click handler
    throws `new Error("sentry-verify-<marker>")`. Angular routes this through the registered `ErrorHandler`.
-2. Optional trace: inside the same handler, `Sentry.startSpan({ op: "test", name: "Example Span" }, () => { ... })` (manual-setup,
-   Tracing).
+2. Optional trace: inside the same handler, `Sentry.startSpan({ op: "test", name: "Example Span" }, () => { ... })` (custom-instrumentation).
 3. Click the button in the running app (`ng serve` is fine for this; the custom builder is `ng build` only). Expect in Sentry
    Issues an error titled with the marker; in Traces, the span if tracing is on.
 4. Remove the button, the handler, and the span. Run `ng build` and grep the source for the marker: no hits.
@@ -127,6 +126,7 @@ reach Sentry).
 
 - https://docs.sentry.io/platforms/javascript/guides/angular/
 - https://docs.sentry.io/platforms/javascript/guides/angular/manual-setup/
+- https://docs.sentry.io/platforms/javascript/guides/angular/tracing/instrumentation/custom-instrumentation/
 - https://docs.sentry.io/platforms/javascript/guides/angular/configuration/options/
 - https://docs.sentry.io/platforms/javascript/guides/angular/features/error-handler/
 - https://docs.sentry.io/platforms/javascript/guides/angular/sourcemaps/
@@ -140,7 +140,7 @@ reach Sentry).
 @sentry/wizard | https://docs.sentry.io/platforms/javascript/guides/angular/
 Sentry.init | https://docs.sentry.io/platforms/javascript/guides/angular/configuration/options/
 Sentry.setUser | https://docs.sentry.io/platforms/javascript/guides/angular/configuration/options/
-Sentry.startSpan | https://docs.sentry.io/platforms/javascript/guides/angular/manual-setup/
+Sentry.startSpan | https://docs.sentry.io/platforms/javascript/guides/angular/tracing/instrumentation/custom-instrumentation/
 createErrorHandler | https://docs.sentry.io/platforms/javascript/guides/angular/features/error-handler/
 SentryErrorHandler | https://docs.sentry.io/platforms/javascript/guides/angular/features/error-handler/
 logErrors | https://docs.sentry.io/platforms/javascript/guides/angular/features/error-handler/

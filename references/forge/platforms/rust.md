@@ -116,6 +116,7 @@ Only the current major is documented. "n/d" = pre-0.48 pins, not on any fetched 
 - https://docs.sentry.io/platforms/rust/guides/axum/
 - https://docs.sentry.io/platforms/rust/source-context/
 - https://docs.sentry.io/platforms/rust/logs/
+- https://docs.sentry.io/platforms/rust/guides/tracing/
 - https://docs.sentry.io/platforms/rust/metrics/
 - https://docs.sentry.io/platforms/rust/data-management/data-collected/
 
@@ -163,7 +164,7 @@ start_transaction | https://docs.sentry.io/platforms/rust/guides/actix-web/
 sentry::integrations::actix | https://docs.sentry.io/platforms/rust/guides/actix-web/
 HttpServer | https://docs.sentry.io/platforms/rust/guides/actix-web/
 ServiceBuilder | https://docs.sentry.io/platforms/rust/guides/axum/
-sentry::integrations::tracing::layer | https://docs.sentry.io/platforms/rust/logs/
+sentry::integrations::tracing::layer | https://docs.sentry.io/platforms/rust/guides/tracing/
 logs | https://docs.sentry.io/platforms/rust/logs/
 split-debuginfo | https://docs.sentry.io/platforms/rust/source-context/
 debug-files | https://docs.sentry.io/platforms/rust/source-context/

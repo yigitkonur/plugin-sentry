@@ -60,7 +60,7 @@ The pages read give 4.x defaults only; the v3.x column stays `—` until a 3.x p
 
 | product | supported | notes |
 |---|---|---|
-| errors | yes | `captureException` in try/catch; `captureLastError` for the last PHP error (platforms/php Verify) |
+| errors | yes | `captureException` in try/catch; `captureLastError` for the last PHP error (platforms/php/usage) |
 | tracing | yes | needs `traces_sample_rate` or `traces_sampler`; `before_send_transaction` for filtering |
 | profiling | yes, transaction-based | Excimer extension; tracing must be on; `profiles_sample_rate` |
 | logs | yes | page `platforms/php/logs`; `enable_logs` is a no-op; drop logs in `before_send_log` |
@@ -114,7 +114,8 @@ Passing a `data_collection` array opts into these defaults, which are more permi
 
 ## Sources
 
-- https://docs.sentry.io/platforms/php/ (Prerequisites, Install, Configure, Verify, Frameworks)
+- https://docs.sentry.io/platforms/php/ (Prerequisites, Install, Configure, Frameworks)
+- https://docs.sentry.io/platforms/php/usage/
 - https://docs.sentry.io/platforms/php/configuration/options/ (Core, Tracing, Profile, Logs, Metrics, Transport, Cron options)
 - https://docs.sentry.io/platforms/php/guides/symfony/ (Install, Configure)
 - https://docs.sentry.io/platforms/php/profiling/ (Installation, Enable Tracing, Enabling Profiling, Improve Response Time)
@@ -151,8 +152,8 @@ http_bodies | https://docs.sentry.io/platforms/php/data-management/data-collecti
 url_query_params | https://docs.sentry.io/platforms/php/data-management/data-collection/
 stack_frame_variables | https://docs.sentry.io/platforms/php/data-management/data-collection/
 zend.exception_ignore_args | https://docs.sentry.io/platforms/php/
-captureException | https://docs.sentry.io/platforms/php/
-captureLastError | https://docs.sentry.io/platforms/php/
+captureException | https://docs.sentry.io/platforms/php/usage/
+captureLastError | https://docs.sentry.io/platforms/php/usage/
 \Sentry\init | https://docs.sentry.io/platforms/php/
 sentry/sentry-symfony | https://docs.sentry.io/platforms/php/guides/symfony/
 denyList | https://docs.sentry.io/platforms/php/data-management/data-collection/

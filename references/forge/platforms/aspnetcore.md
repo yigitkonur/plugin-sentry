@@ -24,7 +24,7 @@ Read the init file, `appsettings*.json`, the csproj and the Dockerfile. A class 
 
 - Minimal hosting: `builder.WebHost.UseSentry();` directly after `WebApplication.CreateBuilder(args)`, before `builder.Build()`.
 - Generic host: `webBuilder.UseSentry();` inside `ConfigureWebHostDefaults`. Older `IWebHost` form: `WebHost.CreateDefaultBuilder(args).UseSentry()`.
-- Once per process. Extensions.Logging: the SDK "needs to be initialized only once"; set `InitializeSdk` to `false` on the logging integration if you call `SentrySdk.Init` yourself.
+- Once per process. Extensions.Logging 7.0.0+: `AddSentry()` no longer initializes the SDK (`InitializeSdk` was removed); call `SentrySdk.Init` or `UseSentry` once before `AddSentry()`. On 6.x, set `InitializeSdk` to `false` on the logging integration if you call `SentrySdk.Init` yourself.
 - Settings come from `appsettings.json`, environment variables, or the `UseSentry(o => ...)` lambda. Some settings (BeforeSend) are code-only.
 
 ## Options by SDK major
@@ -45,7 +45,7 @@ Only 6.x is documented on the fetched pages, so the v(N-1) column is `-`.
 | `IncludeActivityData` | - | opt-in; copies `System.Diagnostic.Activity` values | |
 | `MinimumEventLevel` | - | Extensions.Logging; default `Error` | |
 | `MinimumBreadcrumbLevel` | - | Extensions.Logging; default `Information` | |
-| `InitializeSdk` | - | Extensions.Logging; initializes when a DSN is present unless `false` | |
+| `InitializeSdk` | 6.x only | removed in 7.0.0 | v7 requires `SentrySdk.Init` / `UseSentry` before `AddSentry()` |
 
 ## Product support matrix
 
@@ -112,6 +112,7 @@ Only 6.x is documented on the fetched pages, so the v(N-1) column is `-`.
 - https://docs.sentry.io/platforms/dotnet/configuration/options/
 - https://docs.sentry.io/platforms/dotnet/configuration/msbuild/
 - https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
+- https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/migration/v6-to-v7/
 - https://docs.sentry.io/platforms/dotnet/logs/
 - https://docs.sentry.io/platforms/dotnet/metrics/
 - https://docs.sentry.io/platforms/dotnet/crons/
@@ -153,7 +154,7 @@ SentrySdk.Init | https://docs.sentry.io/platforms/dotnet/guides/extensions-loggi
 AddSentry | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
 MinimumEventLevel | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
 MinimumBreadcrumbLevel | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
-InitializeSdk | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
+InitializeSdk | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/migration/v6-to-v7/
 TagFilters | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
 Microsoft.Extensions.Logging | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/
 Sentry.Extensions.Logging | https://docs.sentry.io/platforms/dotnet/guides/extensions-logging/

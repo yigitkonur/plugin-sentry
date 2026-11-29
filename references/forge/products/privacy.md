@@ -132,9 +132,9 @@ before_send_log | https://docs.sentry.io/platforms/python/configuration/options/
 before_breadcrumb | https://docs.sentry.io/platforms/python/configuration/options/
 stack_frame_variables | https://docs.sentry.io/platforms/python/data-management/data-collected/
 gen_ai | https://docs.sentry.io/platforms/python/data-management/data-collected/
-recordInputs | https://docs.sentry.io/platforms/javascript/data-management/data-collected/
-recordOutputs | https://docs.sentry.io/platforms/javascript/data-management/data-collected/
-wrapMcpServerWithSentry | https://docs.sentry.io/platforms/javascript/data-management/data-collected/
+recordInputs | https://docs.sentry.io/product/agents/privacy/
+recordOutputs | https://docs.sentry.io/product/agents/privacy/
+wrapMcpServerWithSentry | https://docs.sentry.io/platforms/javascript/configuration/options/
 DataCollection | https://docs.sentry.io/platforms/go/configuration/options/
 SendDefaultPII | https://docs.sentry.io/platforms/go/configuration/options/
 SendDefaultPii | https://docs.sentry.io/platforms/dotnet/configuration/options/
