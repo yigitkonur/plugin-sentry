@@ -100,6 +100,7 @@ Remove the trigger: delete the marker lines. No configuration needs reverting.
 - https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/
 - https://docs.sentry.io/platforms/python/logs/
 - https://docs.sentry.io/platforms/python/integrations/logging/
+- https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 - https://docs.sentry.io/platforms/python/integrations/loguru/
 - https://docs.sentry.io/platforms/java/logs/
 - https://docs.sentry.io/platforms/java/guides/logback/
@@ -127,15 +128,15 @@ Sentry.metrics | https://docs.sentry.io/platforms/javascript/migration/v10-to-v1
 sentry_sdk.init | https://docs.sentry.io/platforms/python/logs/
 before_send_log | https://docs.sentry.io/platforms/python/logs/
 severity_text | https://docs.sentry.io/platforms/python/logs/
-capture_sentry_logs | https://docs.sentry.io/platforms/python/integrations/logging/
+capture_sentry_logs | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 LoggingIntegration | https://docs.sentry.io/platforms/python/integrations/logging/
-enable_logs | https://docs.sentry.io/platforms/python/integrations/logging/
+enable_logs | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 sentry_sdk.logger | https://docs.sentry.io/platforms/python/integrations/logging/
-sentry_logs_level | https://docs.sentry.io/platforms/python/integrations/logging/
+sentry_logs_level | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 event_level | https://docs.sentry.io/platforms/python/integrations/logging/
 level | https://docs.sentry.io/platforms/python/integrations/logging/
 ignore_logger | https://docs.sentry.io/platforms/python/integrations/logging/
-ignore_logger_for_sentry_logs | https://docs.sentry.io/platforms/python/integrations/logging/
+ignore_logger_for_sentry_logs | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 force=True | https://docs.sentry.io/platforms/python/integrations/logging/
 LoguruIntegration | https://docs.sentry.io/platforms/python/integrations/loguru/
 logs.enabled | https://docs.sentry.io/platforms/java/logs/

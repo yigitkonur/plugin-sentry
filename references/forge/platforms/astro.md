@@ -19,7 +19,7 @@ Read first: the `sentry()` entry in `astro.config.mjs`, then both `sentry.*.conf
 ## Install route
 
 - Accelerator: `npx astro add @sentry/astro` (yarn/pnpm variants on the guide). No `@sentry/wizard -i` value: `data/detect/frameworks.json` has no wizard id for astro.
-- Manual, from the live page: `sentry-ctx docs page platforms/javascript/guides/astro --section "Install the Sentry SDK"`, then sections "Apply Instrumentation to Your App", "Configure Client-side Sentry", "Configure Server-side Sentry", "Add Readable Stack Traces With Source Maps".
+- Manual, from the live page: `sentry-ctx docs page platforms/javascript/guides/astro/manual-setup` --sections "Install", "Configure", "Configure Client-side Sentry", "Configure Server-side Sentry", "Add Readable Stack Traces with Source Maps".
 - Source maps: `sentry-ctx docs page platforms/javascript/guides/astro/sourcemaps`.
 - Options: `sentry-ctx docs page platforms/javascript/guides/astro/configuration/options --section "release"`.
 
@@ -118,6 +118,7 @@ Goal: one marked error from the real server path, then removal.
 ## Sources
 
 - https://docs.sentry.io/platforms/javascript/guides/astro.md
+- https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
 - https://docs.sentry.io/platforms/javascript/guides/astro/sourcemaps.md
 - https://docs.sentry.io/platforms/javascript/guides/astro/configuration/options.md
 - https://docs.sentry.io/platforms/javascript/migration/v10-to-v11.md
@@ -127,14 +128,14 @@ Goal: one marked error from the real server path, then removal.
 ## Identifiers
 
 ```identifiers
-defineConfig | https://docs.sentry.io/platforms/javascript/guides/astro.md
-tracesSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro.md
-replaysSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro.md
-replaysOnErrorSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro.md
-replayIntegration | https://docs.sentry.io/platforms/javascript/guides/astro.md
-feedbackIntegration | https://docs.sentry.io/platforms/javascript/guides/astro.md
-nodeProfilingIntegration | https://docs.sentry.io/platforms/javascript/guides/astro.md
-profileSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro.md
+defineConfig | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+tracesSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+replaysSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+replaysOnErrorSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+replayIntegration | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+feedbackIntegration | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+nodeProfilingIntegration | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
+profileSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
 profileLifecycle | https://docs.sentry.io/platforms/javascript/guides/astro/configuration/options.md
 traceLifecycle | https://docs.sentry.io/platforms/javascript/guides/astro/configuration/options.md
 beforeSendSpan | https://docs.sentry.io/platforms/javascript/guides/astro/configuration/options.md
@@ -148,7 +149,7 @@ beforeSendTransaction | https://docs.sentry.io/platforms/javascript/migration/v1
 ignoreTransactions | https://docs.sentry.io/platforms/javascript/migration/v10-to-v11.md
 dataCollection | https://docs.sentry.io/platforms/javascript/guides/astro.md
 userInfo | https://docs.sentry.io/platforms/javascript/guides/astro.md
-loadEnv | https://docs.sentry.io/platforms/javascript/guides/astro.md
+loadEnv | https://docs.sentry.io/platforms/javascript/guides/astro/manual-setup.md
 startSpan | https://docs.sentry.io/platforms/javascript/guides/astro/sampling.md
 SENTRY_AUTH_TOKEN | https://docs.sentry.io/platforms/javascript/guides/astro/sourcemaps.md
 authToken | https://docs.sentry.io/platforms/javascript/guides/astro/sourcemaps.md

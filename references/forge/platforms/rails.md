@@ -125,6 +125,7 @@ purpose from the privacy answers, with `send_default_pii` removed.
 ## Sources
 
 - https://docs.sentry.io/platforms/ruby/guides/rails/
+- https://docs.sentry.io/platforms/ruby/guides/rails/tracing/instrumentation/custom-instrumentation/
 - https://docs.sentry.io/platforms/ruby/guides/rails/configuration/options/
 - https://docs.sentry.io/platforms/ruby/guides/rails/user-feedback/
 - https://docs.sentry.io/platforms/ruby/guides/rails/data-management/
@@ -140,10 +141,10 @@ sentry-ruby | https://docs.sentry.io/platforms/ruby/guides/rails/
 sentry-sidekiq | https://docs.sentry.io/platforms/ruby/guides/sidekiq/
 stackprof | https://docs.sentry.io/platforms/ruby/profiling/
 Sentry.init | https://docs.sentry.io/platforms/ruby/guides/rails/
-Sentry.start_transaction | https://docs.sentry.io/platforms/ruby/guides/rails/
-Sentry.with_child_span | https://docs.sentry.io/platforms/ruby/guides/rails/
+Sentry.start_transaction | https://docs.sentry.io/platforms/ruby/guides/rails/tracing/instrumentation/custom-instrumentation/
+Sentry.with_child_span | https://docs.sentry.io/platforms/ruby/guides/rails/tracing/instrumentation/custom-instrumentation/
 Sentry.capture_exception | https://docs.sentry.io/platforms/ruby/guides/rails/
-Sentry.get_current_scope | https://docs.sentry.io/platforms/ruby/guides/rails/
+Sentry.get_current_scope | https://docs.sentry.io/platforms/ruby/guides/rails/tracing/instrumentation/custom-instrumentation/
 Sentry.logger | https://docs.sentry.io/platforms/ruby/guides/rails/
 breadcrumbs_logger | https://docs.sentry.io/platforms/ruby/guides/rails/
 active_support_logger | https://docs.sentry.io/platforms/ruby/guides/rails/

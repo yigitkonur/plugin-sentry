@@ -37,7 +37,7 @@ source) or pre-built `Sentry` / `Sentry-Dynamic`; exactly one (table in `platfor
 |---|---|---|---|
 | `configureProfiling` | n/a (use `profilesSampleRate`) | closure setting `sessionSampleRate` (default `0`) and `lifecycle` (`manual` default, `trace` needs tracing) | iOS only; not tvOS/watchOS/visionOS |
 | `enableAppHangTracking` | default on | default on, deprecated 9.29.0; `appHangTimeoutInterval` default `2.0`, keep it above 0.1 | V2 default on iOS/tvOS since 9.0 |
-| `pauseAppHangTracking` / `resumeAppHangTracking` | from 8.30.0 | present; v10 removes them (CHANGELOG_V10) | wrap permission dialogs |
+| `pauseAppHangTracking` / `resumeAppHangTracking` | from 8.30.0 | present; v10 removes them (CHANGELOG.md) | wrap permission dialogs |
 | `enableWatchdogTerminationTracking` | default `true` | default `true` | needs `enableCrashHandler`; foreground apps, not simulators or debugger |
 | `enableMetricKit` | default `false` | default `false` | iOS 15+; hang, CPU-exception and disk-write diagnostics only |
 | `enableTimeToFullDisplayTracing` | default `false` | default `false`, stable 9.30.0 | requires `SentrySDK.reportFullyDisplayed()` |

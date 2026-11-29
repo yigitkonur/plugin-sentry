@@ -27,7 +27,7 @@ the live page: `sentry-ctx docs page platforms/apple/install/swift-package-manag
 
 | Product | Use | Notes |
 |---|---|---|
-| `SentrySPM` | recommended: compiled from source | supports package traits; imported as `SentrySwift` in first-party test apps (the SPM page does not say so) |
+| `SentrySPM` | recommended: compiled from source | supports package traits; imported as `import SentrySwift` (SPM page) |
 | `Sentry` | pre-built static | `import Sentry`; fastest app start of the pre-built options |
 | `Sentry-Dynamic` | pre-built dynamic | when the project needs dynamic linking |
 | `SentryObjC` (+ `SentryObjC-Static` / `-Dynamic`) | pure Objective-C, ObjC++, Clang modules off | since 9.16.0; never link it together with `Sentry` |
@@ -137,15 +137,14 @@ Sentry-Dynamic | https://docs.sentry.io/platforms/apple/install/swift-package-ma
 SentryObjC | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
 SentrySwiftUI | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
 NoUIFramework | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
-SentrySwift | https://github.com/getsentry/sentry-cocoa/blob/main/TestApps/macOS-CLI-Xcode/Sources/main.swift
+SentrySwift | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
 DEBUG_INFORMATION_FORMAT | https://docs.sentry.io/platforms/apple/dsym/
 ENABLE_USER_SCRIPT_SANDBOXING | https://docs.sentry.io/platforms/apple/dsym/
 sentry_debug_files_upload | https://docs.sentry.io/platforms/apple/dsym/
-dataCollection | https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG_V10.md
+dataCollection | https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG.md
 startWithConfigureOptions | https://docs.sentry.io/platforms/apple/guides/ios/
 ```
 
 ## Unconfirmed
 - `shellScript`, `XCRemoteSwiftPackageReference`, `XCSwiftPackageProductDependency`, `Package.resolved`: Xcode/SwiftPM file formats used as detection signals; Sentry's docs do not describe them, and the `xcshareddata/swiftpm` location of a workspace's `Package.resolved` is from Xcode convention, not a Sentry page.
 - `sentry init`: not exercised on Apple targets; the documented accelerator is `sentry-wizard -i ios`.
-- `import SentrySwift`: shown only in first-party test apps (TestApps/macOS-CLI-Xcode, TestApps/SPM); the README initialization snippet uses `import Sentry`.

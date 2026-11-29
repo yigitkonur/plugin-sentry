@@ -31,7 +31,7 @@ runtime, so the auditor checks the inputs, not a call site.
 | Check | Right | Wrong |
 |---|---|---|
 | `SentryOptions.asset` under `Assets/Resources/Sentry/` | present, written by the editor window | absent: no DSN, no events |
-| DSN source | `Dsn` in the asset, or `SENTRY_DSN` env var | neither: no events, no error (Dsn) |
+| DSN source | `Dsn` in the asset (docs: the SDK does not read DSN from an env var) | none: no events, no error (Dsn) |
 | Sampling | deliberate `TracesSampleRate` or `TracesSampler` | left at `1` from testing (fixture snapshot shows `TracesSampleRate` 1) |
 
 ## Options by SDK major
@@ -41,7 +41,7 @@ default was not read on the fetched sections.
 
 | option | v(N-1) | v(N) | note |
 |---|---|---|---|
-| `Dsn` | n/f | no default; `SENTRY_DSN` is the fallback; no DSN means no events | Core Options |
+| `Dsn` | n/f | no default; no DSN means no events (does not read env var) | Core Options |
 | `Environment` | n/f | default `production`; `editor` inside the Unity Editor | Core Options |
 | `Release` | n/f | default `Application.productName` + `@` + `Application.version` | Core Options |
 | `Debug`, `DiagnosticLevel` | n/f | `Debug` default `false`; `DiagnosticLevel` default `debug` | SDK diagnostics |
@@ -79,14 +79,13 @@ Native crashes (not a product row): Android, iOS, Windows, macOS, Linux. Console
 
 ## Release and artifacts
 
-- Release: default `Application.productName` + `@` + `Application.version`. Override with `Release`, or the `SENTRY_RELEASE` env
-  var, which is read automatically. Precedence between the two is not stated (Unconfirmed).
+- Release: default `Application.productName` + `@` + `Application.version`. Override with `Release` (see Unconfirmed on env var).
 - Environment: default `production`; `editor` inside the Unity Editor. Staging and dev builds must set `Environment`.
 - Debug files and symbols: the automated upload is on by default and runs during the Unity build in the Editor. Configure it in
   `Tools > Sentry > Editor` (Auth Token, Organization Slug, Project Name); that writes
   `Assets/Plugins/Sentry/SentryCliOptions.asset`. The SDK bundles sentry-cli for Windows, macOS and Linux (Debug Symbols).
 - Manual route: `sentry-cli --auth-token <token> debug-files upload --org <org> --project <project> PATH` (Manual Upload).
-- iOS: dSYM is picked up at the end of the build; `BCSymbolMap` files are processed during archiving (Native Support, iOS).
+- iOS: dSYM is picked up at the end of the build and processed during archiving (Native Support, iOS).
 - IL2CPP line mapping rides on the same upload; the server needs it to show C# line numbers (IL2CPP page).
 - Source maps: none on the fetched Unity pages. CI: only the manual route is documented (Unconfirmed).
 - Check uploads under Project Settings > Debug Files (`platforms/unity/data-management/debug-files`).
@@ -115,14 +114,14 @@ Real code path: a script that runs in the scene. In the fixture that is `Start()
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| No events, no error | no DSN in the asset and no `SENTRY_DSN` (Dsn) | set `Dsn` in `Assets/Resources/Sentry/SentryOptions.asset` |
+| No events, no error | no DSN in the asset (Dsn) | set `Dsn` in `Assets/Resources/Sentry/SentryOptions.asset` |
 | Auth token in git | `SentryCliOptions.asset` holds the token; the fixture shows it tracked | gitignore it; docs say it must not be public (Debug Symbols) |
 | Editor events under `editor`, shipped under `production` | default environment depends on where the code runs (Environment) | set `Environment` per build flavour |
 | No C# line numbers on `SentrySdk.CaptureMessage` or `Debug.LogError` | IL2CPP mapping covers thrown exceptions only (IL2CPP page) | expect native-only stacks for messages |
 | `Debug.LogException(new Exception(...))` unmapped | the new exception has no stack frames (IL2CPP page) | throw the real exception |
 | IL2CPP line numbers missing | IL2CPP needs Unity 2020.3+; Windows needs 2021.3+ (IL2CPP page); check `ProjectSettings/ProjectVersion.txt` | upgrade the editor or accept native-only stacks |
 | Windows native crashes never arrive | `crashpad_handler.exe` is copied to the build output and must ship (Native Support, Windows) | include it in the shipped build |
-| iOS symbols not applied | dSYM and `BCSymbolMap` come from the build and archive steps (Native Support, iOS) | keep the automated upload on for iOS archives |
+| iOS symbols not applied | dSYM missing from the build or archive steps (Native Support, iOS) | keep the automated upload on for iOS archives |
 | No symbols uploaded | automated upload needs the `Tools > Sentry > Editor` settings; on by default, needs configuration | fill Auth Token, Organization Slug, Project Name |
 | Console crashes missing | consoles get C# errors only (Native Support intro) | expect C# errors only on PlayStation, Xbox, Switch |
 | Every transaction sent | `TracesSampleRate` `1` left from testing; docs say lower it afterwards (Tracing page) | pick a deliberate rate or `TracesSampler` |
@@ -131,6 +130,7 @@ Real code path: a script that runs in the scene. In the fixture that is `Start()
 ## Sources
 - https://docs.sentry.io/platforms/unity.md
 - https://docs.sentry.io/platforms/unity/configuration/options.md
+- https://docs.sentry.io/platforms/unity/configuration/filtering.md
 - https://docs.sentry.io/platforms/unity/configuration/il2cpp.md
 - https://docs.sentry.io/platforms/unity/native-support.md
 - https://docs.sentry.io/platforms/unity/data-management/debug-files.md
@@ -145,7 +145,7 @@ Release | https://docs.sentry.io/platforms/unity/configuration/options.md
 Debug | https://docs.sentry.io/platforms/unity/configuration/options.md
 DiagnosticLevel | https://docs.sentry.io/platforms/unity/configuration/options.md
 SendDefaultPii | https://docs.sentry.io/platforms/unity/configuration/options.md
-ServerName | https://docs.sentry.io/platforms/unity/configuration/options.md
+ServerName | https://docs.sentry.io/platforms/unity/configuration/filtering.md
 TracesSampler | https://docs.sentry.io/platforms/unity/configuration/options.md
 AttachStacktrace | https://docs.sentry.io/platforms/unity/configuration/options.md
 AttachScreenshot | https://docs.sentry.io/platforms/unity/configuration/options.md
@@ -170,8 +170,6 @@ SendClientReports | https://docs.sentry.io/platforms/unity/configuration/options
 CaptureFailedRequests | https://docs.sentry.io/platforms/unity/configuration/options.md
 IsGlobalModeEnabled | https://docs.sentry.io/platforms/unity/configuration/options.md
 Distribution | https://docs.sentry.io/platforms/unity/configuration/options.md
-SENTRY_DSN | https://docs.sentry.io/platforms/unity/configuration/options.md
-SENTRY_RELEASE | https://docs.sentry.io/platforms/unity/configuration/options.md
 Application.productName | https://docs.sentry.io/platforms/unity/configuration/options.md
 Application.version | https://docs.sentry.io/platforms/unity/configuration/options.md
 TracesSampleRate | https://docs.sentry.io/platforms/unity/tracing.md
@@ -184,14 +182,13 @@ Debug.LogError | https://docs.sentry.io/platforms/unity.md
 Assets/Resources/Sentry/SentryOptions.asset | https://docs.sentry.io/platforms/unity.md
 Assets/Plugins/Sentry/SentryCliOptions.asset | https://docs.sentry.io/platforms/unity/native-support.md
 crashpad_handler.exe | https://docs.sentry.io/platforms/unity/native-support.md
-BCSymbolMap | https://docs.sentry.io/platforms/unity/native-support.md
 ```
 
 ## Unconfirmed
 - `io.sentry.unity`: UPM package name from the research notes; the fetched install page shows only the Git URL.
 - `SentrySdk.Init`: code-level init named in the research notes; not on any fetched page. Check the Programmatic Configuration part of the options page before asserting it.
 - Asset Store install route: named in the brief; not on the fetched install page.
-- `SENTRY_RELEASE` against the default release string: precedence not stated on the fetched pages.
+- `SENTRY_RELEASE` env var: not documented on the fetched Unity pages (unlike `Dsn`, which explicitly states it does not read from env).
 - Command-line or CI builds running the automated symbol upload: not stated on the fetched pages.
 - Defaults marked n/r (for example `AttachStacktrace`, `AttachScreenshot`, `MaxBreadcrumbs`): not read.
 - Replay, profiling, crons, flags, AI for Unity: no Unity page found for replay, profiling, crons and flags; matrix `—`. Verify on a live docs page before proposing them.

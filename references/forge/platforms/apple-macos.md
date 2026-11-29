@@ -100,7 +100,7 @@ requires (see the Apple privacy manifest page). `user.geo` is inferred from the 
 - 9.29.1 crashed apps that link statically without `-ObjC`; fixed in 9.29.2.
 - Scope attachments from a previous run are no longer sent with a crash (9.29.2); use `beforeSendWithHint`.
 - macOS minimum deployment target is 12 since 9.25.0 (the features page lags behind).
-- v10 (unreleased, tracked in CHANGELOG_V10.md): MetricKit and logs on by default, `enableLogs`/`enableMetrics` and legacy app hangs removed, `sendDefaultPii` replaced by `dataCollection`.
+- v10 (unreleased, tracked in CHANGELOG.md): MetricKit and logs on by default, `enableLogs`/`enableMetrics` and legacy app hangs removed, `sendDefaultPii` replaced by `dataCollection`.
 
 ## Sources
 - https://docs.sentry.io/platforms/apple/guides/macos/
@@ -147,7 +147,7 @@ SentryFeedback | https://docs.sentry.io/platforms/apple/guides/macos/user-feedba
 SentrySPM | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
 SentrySwift | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
 NoUIFramework | https://docs.sentry.io/platforms/apple/install/swift-package-manager/
-dataCollection | https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG_V10.md
+dataCollection | https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG.md
 DEBUG_INFORMATION_FORMAT | https://docs.sentry.io/platforms/apple/dsym/
 ENABLE_USER_SCRIPT_SANDBOXING | https://docs.sentry.io/platforms/apple/dsym/
 waitForFullDisplay | https://github.com/getsentry/sentry-cocoa/blob/main/Sources/Swift/SentrySwiftUI/SentryTracedView.swift

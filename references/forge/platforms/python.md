@@ -164,8 +164,8 @@ gen_ai | https://docs.sentry.io/platforms/python/data-management/data-collected/
 database_query_data | https://docs.sentry.io/platforms/python/data-management/data-collected/
 queues | https://docs.sentry.io/platforms/python/data-management/data-collected/
 graphql | https://docs.sentry.io/platforms/python/data-management/data-collected/
-capture_sentry_logs | https://docs.sentry.io/platforms/python/integrations/logging/
-sentry_logs_level | https://docs.sentry.io/platforms/python/integrations/logging/
+capture_sentry_logs | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
+sentry_logs_level | https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/
 event_level | https://docs.sentry.io/platforms/python/integrations/logging/
 monitor_beat_tasks | https://docs.sentry.io/platforms/python/integrations/celery/crons/
 capture_checkin | https://docs.sentry.io/platforms/python/crons/

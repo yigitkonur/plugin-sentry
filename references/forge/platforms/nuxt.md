@@ -93,8 +93,8 @@ v10 = before the upgrade, v11 = current. "same" means the fetched pages state no
 ## Verify recipe
 
 1. Optional: set `debug` in the `sentry` block and run a build; the bundling message confirms the server file. Remove after.
-2. Add a temporary route `server/api/sentry-example.get.ts` whose `defineEventHandler` throws an `Error` with a unique marker
-   message (the manual-setup tracing example, marker changed).
+2. Add a temporary route `server/api/sentry-example.get.ts` whose Nuxt event handler throws an `Error` with a unique marker
+   message.
 3. Run the real production path: `nuxi build`, then `node .output/server/index.mjs`. Dev mode can miss spans.
 4. `curl -i http://localhost:3000/api/sentry-example`. Expect an error response; search Issues for the marker.
 5. Optional client path: a temporary button with `@click` that throws (manual-setup "Issues" example) proves `sentry.client.config.ts`.
@@ -118,6 +118,7 @@ v10 = before the upgrade, v11 = current. "same" means the fetched pages state no
 
 - https://docs.sentry.io/platforms/javascript/guides/nuxt.md
 - https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
+- https://docs.sentry.io/platforms/javascript/guides/nuxt/tracing/instrumentation/custom-instrumentation.md
 - https://docs.sentry.io/platforms/javascript/guides/nuxt/install.md
 - https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
 - https://docs.sentry.io/platforms/javascript/guides/nuxt/configuration/options.md
@@ -132,7 +133,6 @@ v10 = before the upgrade, v11 = current. "same" means the fetched pages state no
 ofetch | https://docs.sentry.io/platforms/javascript/guides/nuxt.md
 @vercel/nft | https://docs.sentry.io/platforms/javascript/guides/nuxt.md
 defineNuxtConfig | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
-defineEventHandler | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 nuxt.config.ts | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 sentry.client.config.ts | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 sentry.server.config.ts | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
@@ -148,7 +148,7 @@ replaysSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/nu
 replaysOnErrorSampleRate | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 replayIntegration | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 feedbackIntegration | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
-startSpan | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
+startSpan | https://docs.sentry.io/platforms/javascript/guides/nuxt/tracing/instrumentation/custom-instrumentation.md
 userInfo | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 dataCollection | https://docs.sentry.io/platforms/javascript/guides/nuxt/configuration/options.md
 httpBodies | https://docs.sentry.io/platforms/javascript/guides/nuxt/configuration/options.md

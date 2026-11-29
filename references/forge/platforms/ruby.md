@@ -118,6 +118,7 @@ Use the real code path that serves the stack, not a bare `Sentry.init` call.
 ## Sources
 
 - https://docs.sentry.io/platforms/ruby/
+- https://docs.sentry.io/platforms/ruby/tracing/instrumentation/custom-instrumentation/
 - https://docs.sentry.io/platforms/ruby/configuration/options/
 - https://docs.sentry.io/platforms/ruby/configuration/releases/
 - https://docs.sentry.io/platforms/ruby/guides/rack/
@@ -136,8 +137,8 @@ sentry-sidekiq | https://docs.sentry.io/platforms/ruby/guides/sidekiq/
 stackprof | https://docs.sentry.io/platforms/ruby/
 Sentry.init | https://docs.sentry.io/platforms/ruby/
 Sentry.capture_exception | https://docs.sentry.io/platforms/ruby/
-Sentry.start_transaction | https://docs.sentry.io/platforms/ruby/
-with_child_span | https://docs.sentry.io/platforms/ruby/
+Sentry.start_transaction | https://docs.sentry.io/platforms/ruby/tracing/instrumentation/custom-instrumentation/
+with_child_span | https://docs.sentry.io/platforms/ruby/tracing/instrumentation/custom-instrumentation/
 Sentry.metrics | https://docs.sentry.io/platforms/ruby/
 Sentry::Rack::CaptureExceptions | https://docs.sentry.io/platforms/ruby/guides/rack/
 sidekiq_cron | https://docs.sentry.io/platforms/ruby/crons/

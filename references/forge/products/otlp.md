@@ -99,7 +99,7 @@ tracesSampleRate | https://docs.sentry.io/platforms/javascript/guides/node/opent
 tracesSampler | https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/
 OTLPTraceExporter | https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/
 BatchSpanProcessor | https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/
-NodeTracerProvider | https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/
+NodeTracerProvider | https://docs.sentry.io/platforms/javascript/guides/node/configuration/integrations/opentelemetry/
 @opentelemetry/exporter-trace-otlp-http | https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/
 propagateTraceparent | https://docs.sentry.io/concepts/otlp/sentry-with-otel/
 OTEL_TRACES_SAMPLER | https://docs.sentry.io/concepts/otlp/sentry-with-otel/

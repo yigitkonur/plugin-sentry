@@ -44,7 +44,14 @@ def urls():
 
 def check(u):
     host = re.match(r"https://([^/]+)", u).group(1)
-    if host in docs.HOSTS and host not in ("github.com", "raw.githubusercontent.com"):
+    # Route github.com/getsentry/.../blob/... through docs.fetch (raw.githubusercontent.com)
+    # just like refcheck.py and check-stale-apis.py, avoiding GitHub HTML blob-viewer 503 throttling.
+    use_docs_fetch = (
+        (host in docs.HOSTS and host not in ("github.com", "raw.githubusercontent.com"))
+        or re.match(r"^https://github\.com/getsentry/[^/]+/blob/", u)
+        or re.match(r"^https://raw\.githubusercontent\.com/getsentry/", u)
+    )
+    if use_docs_fetch:
         try:
             docs.fetch(u)
             return None
