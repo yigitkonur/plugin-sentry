@@ -21,9 +21,9 @@ Applies to JS SDK 7.47.0 and later (so JS v8 to v11), `sentry-cli` 3.x and `sent
 
 | Family | Right looks like | Source of truth |
 |---|---|---|
-| JS bundler plugin | Plugin last in the `plugins` array; bundler emits maps (`hidden` for browser); `org`, `project`, `authToken` from env; `sourcemaps.filesToDeleteAfterUpload` set so `.map` files do not ship; production build only | Vite page; troubleshooting_js |
+| JS bundler plugin | Plugin last in the `plugins` array; bundler emits maps (`hidden` for browser); `org`, `project`, `authToken` from env; `sourcemaps.delete: true` (plugin 11.15.0+; older: `sourcemaps.filesToDeleteAfterUpload` globs) so `.map` files do not ship; production build only | Vite page; troubleshooting_js |
 | JS CLI route | `inject` runs on the exact directory that is deployed, before `upload` and before deploy; `sourcesContent` present in maps; files not gzipped; each map under 190 MiB | troubleshooting_js; CLI sourcemap page |
-| Next.js | `withSentryConfig` build options: `sourcemaps.deleteSourcemapsAfterUpload` default true (client maps only, server maps kept); `widenClientFileUpload` true when chunk frames stay minified; `useRunAfterProductionCompileHook` default true on Turbopack, false on webpack (Next.js 15.4.1+), and it rewrites build output (integrity hashes) | Next.js build options page |
+| Next.js | `withSentryConfig` build options: `sourcemaps.delete` (11.18.0+; replaces `sourcemaps.deleteSourcemapsAfterUpload`): unset removes all client maps on webpack and only the ones it turned on on Turbopack, `true` removes all client maps, server maps are never removed; `widenClientFileUpload` true when chunk frames stay minified; `useRunAfterProductionCompileHook` default true on Turbopack, false on webpack (Next.js 15.4.1+), and it rewrites build output (integrity hashes) | Next.js build options page |
 | Legacy JS (SDK 7.46.0 or lower, plugin 1.x, CLI 2.16.1 or lower, self-hosted 23.6.1 or lower) | `release` in `Sentry.init` identical to the release the artifacts were uploaded under; a Debug ID path is the fix | legacy-uploading-methods |
 | Apple | `DEBUG_INFORMATION_FORMAT` = `DWARF with dSYM File` for shipped configs; Run Script runs `debug-files upload "$DWARF_DSYM_FOLDER_PATH"` with the Input File line; `ENABLE_USER_SCRIPT_SANDBOXING` = `NO`; or Fastlane `sentry_debug_files_upload` | Apple dsym page |
 | Android | Gradle plugin `sentry {}`: `includeProguardMapping` and `autoUploadProguardMapping` (both default on), `uploadNativeSymbols` (default off) for NDK, `includeSourceContext` (default off); token from `System.getenv`, never literal | Android gradle page |
@@ -49,7 +49,7 @@ CLI port (3.x to v4): `sentry sourcemap inject|upload|resolve`, `sentry debug-fi
 | "Sentry not part of build pipeline" | Deployed bundles lack Debug IDs; dev/watch build | Production build with plugin or wizard `-i sourcemaps` | sourcemaps page |
 | Debug ID snippet missing in some bundles | Plugin too old or not last in order; bundle produced after inject | Latest plugin, `debug` option on, inject the deployed directory | troubleshooting_js; Vite page |
 | Only some client frames mapped (Next.js) | Chunks outside `static/chunks/pages/` not uploaded | `widenClientFileUpload: true` | Next.js build options |
-| `.map` files served publicly | Maps not hidden or not deleted | Hidden maps plus `sourcemaps.filesToDeleteAfterUpload`, or deny `.js.map` | Vite page |
+| `.map` files served publicly | Maps not hidden or not deleted | Hidden maps plus `sourcemaps.delete: true`, or deny `.js.map` | bundler plugin options page |
 | Sourcemap `upload` fails with zero pairs (v4) | Bundler emits no `.map` | Enable hidden maps; `--allow-empty` only for legit empty dirs | CLI sourcemap page |
 | Mapped but no source context | `sourcesContent` absent in maps | Bundler embeds sources | troubleshooting_js |
 | Hand-set `release` differs between SDK and upload | Legacy matching only | Same string in both, or move to Debug IDs | legacy-uploading-methods |
@@ -96,8 +96,9 @@ CLI port (3.x to v4): `sentry sourcemap inject|upload|resolve`, `sentry debug-fi
 ## Identifiers
 ```identifiers
 authToken | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite.md
-filesToDeleteAfterUpload | https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build.md
-deleteSourcemapsAfterUpload | https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build.md
+sourcemaps.delete | https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build.md
+filesToDeleteAfterUpload | https://github.com/getsentry/sentry-javascript/blob/develop/CHANGELOG.md
+deleteSourcemapsAfterUpload | https://github.com/getsentry/sentry-javascript/blob/develop/CHANGELOG.md
 widenClientFileUpload | https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build.md
 useRunAfterProductionCompileHook | https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build.md
 sourcesContent | https://docs.sentry.io/platforms/javascript/sourcemaps/troubleshooting_js.md

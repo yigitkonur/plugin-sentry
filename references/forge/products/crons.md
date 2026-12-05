@@ -13,7 +13,7 @@ Scheduler evidence to scan for, and the route each one takes (details in Properl
 | Vercel Cron Jobs on Next.js | `crons` in `vercel.json` | `_experimental.vercelCronsMonitoring` |
 | Laravel scheduler | Schedule entries in routes/console.php or app/Console/Kernel.php | `sentryMonitor` on the schedule entry |
 | sidekiq-cron, sidekiq-scheduler | Gemfile; schedule definitions | `enabled_patches` with `sidekiq_cron` or `sidekiq_scheduler` |
-| Kubernetes CronJob, GitHub Actions schedule trigger, host crontab | manifests of kind CronJob; `.github/workflows/*.yml` with a schedule trigger; crontab files | CLI wrapper, `sentry-cli monitors run`, around the command |
+| Kubernetes CronJob, GitHub Actions schedule trigger, host crontab | manifests of kind CronJob; `.github/workflows/*.yml` with a schedule trigger; crontab files | CLI wrapper, `sentry monitor run` (v4; v3: `sentry-cli monitors run`), around the command |
 
 Worth proposing: a job whose silent failure matters (money, mail, data sync, backups) and that has no failure alert today. Monitors also show "missed" and "failed by timeout", which error tracking does not see on its own.
 
@@ -36,7 +36,7 @@ One mechanism per job. Pick the row that matches the code and never stack two.
 | Next.js on Vercel | `_experimental.vercelCronsMonitoring` set to true in the Sentry options in next.config.js; instrumented jobs are read at runtime from `vercel.json` `crons` | Experimental. The older `webpack.automaticVercelMonitors` works only with Webpack and the Pages Router |
 | Ruby | `enabled_patches` gets `sidekiq_cron` or `sidekiq_scheduler`; ActiveJob or Sidekiq jobs include the MonitorCheckIns mixin with `sentry_monitor_check_ins`; manual check-ins use `capture_check_in` | A slug with no monitor and no `monitor_config` is dropped |
 | Laravel | `sentryMonitor` on each scheduled entry, named arguments `monitorSlug`, `checkInMargin`, `maxRuntime`, `failureIssueThreshold`, `recoveryThreshold`, `updateMonitorConfig` | With `updateMonitorConfig` false a `monitorSlug` is required |
-| Any other command (shell, CronJob, CI step) | `sentry-cli monitors run` with the command after the separator; `--schedule`, `--check-in-margin`, `--max-runtime`, `--timezone` create or update the monitor; short forms -s and -e | Authorise with the DSN (`SENTRY_DSN` or the CLI config file). Auth-token check-ins are deprecated from CLI 2.16.1 |
+| Any other command (shell, CronJob, CI step) | `sentry monitor run <slug> -- <command>` (v4; v3: `sentry-cli monitors run`); `--schedule` (-s) creates or updates the monitor, and `--check-in-margin`, `--max-runtime`, `--timezone`, `--failure-issue-threshold`, `--recovery-threshold` need it; -e sets the environment (default production) | Authorise with the DSN (`SENTRY_DSN`, or `--dsn` to override it). Auth-token check-ins are deprecated from CLI 2.16.1 |
 
 Monitor config keys (same meaning, SDK spelling differs; do not mix spellings):
 
@@ -58,7 +58,7 @@ Monitor config keys (same meaning, SDK spelling differs; do not mix spellings):
 | check id | read | passes when |
 |---|---|---|
 | cron.coverage | Scheduler registrations: `beat_schedule` in the Celery config; add_job calls; node-cron, cron and node-schedule calls; `crons` in `vercel.json`; Schedule entries in routes/console.php and app/Console/Kernel.php; sidekiq-cron and sidekiq-scheduler entries; CronJob manifests; schedule triggers in `.github/workflows/*.yml`. For each registration grep its file and init for one monitor route: `Sentry.withMonitor`, `Sentry.captureCheckIn`, `Sentry.cron.instrumentCron`, `Sentry.cron.instrumentNodeCron`, `Sentry.cron.instrumentNodeSchedule`, `sentryMonitor`, `sentry_monitor_check_ins`, `enabled_patches`, `monitor_beat_tasks`, `_experimental.vercelCronsMonitoring`, `sentry-cli monitors run`, `capture_checkin`, and the `monitor` decorator | Every scheduler registration has exactly one monitor route from Properly configured (platform auto-instrumentation, one decorator or call, or one CLI wrapper). A registration with none, or with two, is a finding, reported with file and line |
-| cron.config | Each monitor call and wrapper: the slug literal; the schedule argument against the scheduler's own expression (crontab string or interval `value`); `timezone`, `checkin_margin` or `checkinMargin`, `max_runtime` or `maxRuntime`; SDK version in pyproject.toml, requirements files, package.json or Gemfile; the Celery init for `monitor_beat_tasks`; `sentry-cli monitors run` lines for the slug and the `-e` flag | Slugs are unique string literals. Each schedule equals the scheduler's cadence, and an interval `value` is an integer. Margin and max runtime are set. `timezone` names the zone the scheduler runs in. No task carries both `monitor_beat_tasks` and a manual monitor. SDK versions meet the key minimums (Python 1.45.0; JS 8.7.0 for thresholds, 7.92.0 for `Sentry.cron`). CLI steps authenticate with a DSN, not an auth token |
+| cron.config | Each monitor call and wrapper: the slug literal; the schedule argument against the scheduler's own expression (crontab string or interval `value`); `timezone`, `checkin_margin` or `checkinMargin`, `max_runtime` or `maxRuntime`; SDK version in pyproject.toml, requirements files, package.json or Gemfile; the Celery init for `monitor_beat_tasks`; `sentry monitor run` and `sentry-cli monitors run` lines for the slug and the `-e` flag | Slugs are unique string literals. Each schedule equals the scheduler's cadence, and an interval `value` is an integer. Margin and max runtime are set. `timezone` names the zone the scheduler runs in. No task carries both `monitor_beat_tasks` and a manual monitor. SDK versions meet the key minimums (Python 1.45.0; JS 8.7.0 for thresholds, 7.92.0 for `Sentry.cron`). CLI steps authenticate with a DSN, not an auth token |
 
 ## Common mistakes
 | Symptom | Cause | Fix | Source |
@@ -88,7 +88,7 @@ Monitor config keys (same meaning, SDK spelling differs; do not mix spellings):
 - Overhead: a wrapped run sends a start check-in and an outcome check-in over HTTP; the cap is 6 per minute per monitor environment (python crons, node crons).
 
 ## Verify (R6)
-1. CLI proof, on a throwaway slug: `sentry-cli monitors run --schedule "0 0 1 1 *" <test-slug> -- true`, then the same with a failing command (`-- sh -c "exit 1"`). The monitor row shows an OK check-in, then an error check-in. Delete the test monitor in the UI (no deletion route is on the pages read).
+1. CLI proof, on a throwaway slug: `sentry monitor run <test-slug> --schedule "0 0 1 1 *" -- true` (v3: `sentry-cli monitors run`), then the same with a failing command (`-- sh -c "exit 1"`). The monitor row shows an OK check-in, then an error check-in. Delete the test monitor in the UI (no deletion route is on the pages read).
 2. Real entry point: run the job's own command once in the target environment. The row for that environment shows `in_progress`, then `ok`.
 3. Failure path, non-production only: make the job raise once. Expect an error check-in and, with `failure_issue_threshold` at 1, an issue tagged with `monitor.slug`. Remove the forced raise afterwards.
 4. Drops: after a run, Usage Stats (UI) shows no rate-limited check-ins for the monitor. Record as UNVERIFIED without org access.
@@ -103,7 +103,7 @@ Monitor config keys (same meaning, SDK spelling differs; do not mix spellings):
 - https://docs.sentry.io/platforms/javascript/guides/nextjs/crons/
 - https://docs.sentry.io/platforms/php/guides/laravel/crons/
 - https://docs.sentry.io/platforms/ruby/crons/
-- https://docs.sentry.io/cli/crons/
+- https://cli.sentry.dev/commands/monitor.md
 
 ## Identifiers
 ```identifiers
@@ -147,12 +147,15 @@ sidekiq_cron | https://docs.sentry.io/platforms/ruby/crons/
 sidekiq_scheduler | https://docs.sentry.io/platforms/ruby/crons/
 sentry_monitor_check_ins | https://docs.sentry.io/platforms/ruby/crons/
 capture_check_in | https://docs.sentry.io/platforms/ruby/crons/
-sentry-cli monitors run | https://docs.sentry.io/cli/crons/
---schedule | https://docs.sentry.io/cli/crons/
---check-in-margin | https://docs.sentry.io/cli/crons/
---max-runtime | https://docs.sentry.io/cli/crons/
---timezone | https://docs.sentry.io/cli/crons/
-SENTRY_DSN | https://docs.sentry.io/cli/crons/
+sentry monitor run | https://cli.sentry.dev/commands/monitor.md
+--schedule | https://cli.sentry.dev/commands/monitor.md
+--check-in-margin | https://cli.sentry.dev/commands/monitor.md
+--max-runtime | https://cli.sentry.dev/commands/monitor.md
+--timezone | https://cli.sentry.dev/commands/monitor.md
+--failure-issue-threshold | https://cli.sentry.dev/commands/monitor.md
+--recovery-threshold | https://cli.sentry.dev/commands/monitor.md
+--dsn | https://cli.sentry.dev/commands/monitor.md
+SENTRY_DSN | https://cli.sentry.dev/commands/monitor.md
 ```
 
 ## Unconfirmed

@@ -75,7 +75,7 @@ Scope tags and extra no longer reach streamed spans in v11: use `Sentry.setAttri
 - Routes, in order of preference: the bundler plugin (webpack, Vite, Rollup, esbuild) or the framework wrapper; otherwise
   `sentry sourcemap inject <dir>` then `sentry sourcemap upload <dir> --release <v>` (v4 CLI, org/project flags: `references/forge/cli.md`; `sentry-cli
   sourcemaps` is the v3 spelling and still routes). Fetch: `sentry-ctx docs page platforms/javascript/sourcemaps/uploading/cli`.
-- Use hidden maps for browser builds (`sourcemap: "hidden"` in Vite) and delete maps after upload (`filesToDeleteAfterUpload`) or
+- Use hidden maps for browser builds (`sourcemap: "hidden"` in Vite) and remove them from the output (`sourcemaps.delete: true`, plugin 11.15.0+; older configs use `filesToDeleteAfterUpload` globs) or
   deny `.map` files at the server; generated maps may expose source code.
 - Plugin credentials: `authToken`, or `SENTRY_AUTH_TOKEN`, or a `.env.sentry-build-plugin` file that must be in `.gitignore`.
   Put the token in CI secrets, never in a `NEXT_PUBLIC_`/`VITE_` prefixed variable or a committed `.sentryclirc`.
@@ -146,7 +146,8 @@ profileLifecycle | https://docs.sentry.io/platforms/javascript/configuration/opt
 is_segment | https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/
 end_timestamp | https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/
 authToken | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite/
-filesToDeleteAfterUpload | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite/
+sourcemaps.delete | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/bundler-plugin-options/
+filesToDeleteAfterUpload | https://github.com/getsentry/sentry-javascript/blob/develop/CHANGELOG.md
 debug_id | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/cli/
 SpanJSON | https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/
 StreamedSpanJSON | https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/
