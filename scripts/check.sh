@@ -40,8 +40,8 @@ run $PY scripts/test-redirect.py
 stage "recorded events: the privacy scan says today what it said when each real event was recorded, and notices when one gets worse"
 run $PY scripts/replay-events.py
 
-stage "plugin manifest and component validation (claude plugin validate --strict)"
-if command -v claude >/dev/null 2>&1; then run claude plugin validate --strict .; else echo "claude CLI not installed: skipped"; fi
+stage "plugin manifest and component validation (claude plugin validate --strict, via the kit: accepts only the claude.ai bin/ warning)"
+if command -v claude >/dev/null 2>&1; then run $PY scripts/kit/check-manifests.py --validate; else echo "claude CLI not installed: skipped"; fi
 
 stage "codex package: manifest, marketplace, versions equal, hook targets exist"
 run $PY scripts/check-codex.py
