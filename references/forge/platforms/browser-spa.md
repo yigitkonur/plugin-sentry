@@ -59,7 +59,7 @@ Browser SDK in v11: Safari 14 unsupported; AI integrations removed; `breadcrumbs
 
 ## Release and artifacts
 Bundler plugin in the build (`@sentry/vite-plugin`, webpack, Rollup, esbuild): Vite `build.sourcemap` must be on (`"hidden"` recommended), the Sentry plugin
-goes after all other plugins, `filesToDeleteAfterUpload` removes maps after upload, no upload in dev/watch mode. Credentials `authToken`/`SENTRY_AUTH_TOKEN` from CI
+goes after all other plugins, `sourcemaps.delete: true` removes all maps from the output (11.15.0+; unset, it removes only maps it turned on itself; older configs use `filesToDeleteAfterUpload` globs), no upload in dev/watch mode. Credentials `authToken`/`SENTRY_AUTH_TOKEN` from CI
 secrets or an ignored `.env.sentry-build-plugin`; `loadEnv` is needed to read `.env` inside `vite.config`. Debug IDs make a release optional for matching; keep
 `release` equal to the plugin's release name when set. `sourcemap: true` without deleting or denying the `.map` files can expose source code publicly. Full route: `platforms/js`.
 
@@ -156,7 +156,8 @@ maskAllText | https://docs.sentry.io/platforms/javascript/session-replay/privacy
 maskAllInputs | https://docs.sentry.io/platforms/javascript/session-replay/privacy/
 blockAllMedia | https://docs.sentry.io/platforms/javascript/session-replay/privacy/
 authToken | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite/
-filesToDeleteAfterUpload | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite/
+sourcemaps.delete | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/bundler-plugin-options/
+filesToDeleteAfterUpload | https://github.com/getsentry/sentry-javascript/blob/develop/CHANGELOG.md
 loadEnv | https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/vite/
 ```
 

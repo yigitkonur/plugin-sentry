@@ -65,7 +65,7 @@ Only the current major is documented. "n/d" = pre-0.48 pins, not on any fetched 
 | Feedback | no | no docs page; research matrix `—` |
 | AI monitoring | no | no docs page; research matrix `—` |
 | Feature flags | no | no docs page; research matrix `—` |
-| Debug files | yes | release profile debug info plus `sentry-cli debug-files upload`; see Release and artifacts |
+| Debug files | yes | release profile debug info plus `sentry debug-files upload` (v4 CLI; v3: `sentry-cli debug-files upload`); see Release and artifacts |
 | Release health | yes, opt-in | `auto_session_tracking`, `session_mode` (default `SessionMode::Application`) |
 
 ## Release and artifacts
@@ -75,9 +75,9 @@ Only the current major is documented. "n/d" = pre-0.48 pins, not on any fetched 
 - Debug files, macOS (source-context page): release profile with `debug = true`, `split-debuginfo = "packed"` and `strip = true`; plain `cargo build --release` leaves the debug files beside the binary.
 - Upload (source-context page), run in CI from the artifacts that ship:
   ```
-  sentry-cli debug-files upload --include-sources .
+  sentry debug-files upload --include-sources .
   ```
-  Prerequisite: sentry-cli installed and configured with auth token, org and project (`platforms/rust/source-context`, Prerequisites).
+  Prerequisite: the Sentry CLI (v4, `sentry`; v3 was `sentry-cli`) installed and configured with auth token, org and project (`platforms/rust/source-context`, Prerequisites).
 - Do not add the `debug_images` integration or the `debug-images` feature when debug info stays in the binary: docs say it collides with built-in debug file processing (platforms/rust, Integrations).
 - No source maps for Rust. Releases can be auto-created by uploads or events, so set the name at build time and keep it identical to the deployed one (releases page).
 
@@ -169,7 +169,7 @@ logs | https://docs.sentry.io/platforms/rust/logs/
 split-debuginfo | https://docs.sentry.io/platforms/rust/source-context/
 debug-files | https://docs.sentry.io/platforms/rust/source-context/
 include-sources | https://docs.sentry.io/platforms/rust/source-context/
-sentry-cli | https://docs.sentry.io/platforms/rust/source-context/
+sentry debug-files upload | https://docs.sentry.io/platforms/rust/source-context/
 sentry-actix | https://docs.sentry.io/platforms/rust/data-management/data-collected/
 sentry-tower | https://docs.sentry.io/platforms/rust/data-management/data-collected/
 ```

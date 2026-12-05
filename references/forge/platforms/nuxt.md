@@ -77,7 +77,7 @@ v10 = before the upgrade, v11 = current. "same" means the fetched pages state no
   Needs `org`, `project`, and `authToken: process.env.SENTRY_AUTH_TOKEN` in the `sentry` block. The token is needed in CI.
 - Client source maps are off until set explicitly: `sourcemap: { client: "hidden" }` (Nuxt's own option; `hidden` suppresses the
   reference comments that otherwise 404 once maps are removed).
-- Cleanup: `sentry.sourcemaps.filesToDeleteAfterUpload` takes globs such as `.output/**/public/**/*.map`.
+- Cleanup: `sentry.sourcemaps.delete: true` removes all client and server source maps from the build output (older configs use `filesToDeleteAfterUpload` globs such as `.output/**/public/**/*.map`).
 - Manual CI upload, if the module is not used: sentry-cli sourcemaps (link on the sourcemaps page, `cli/releases`).
 
 ## Privacy
@@ -166,7 +166,8 @@ debug | https://docs.sentry.io/platforms/javascript/guides/nuxt/install.md
 tunnel | https://docs.sentry.io/platforms/javascript/guides/nuxt/manual-setup.md
 authToken | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
 SENTRY_AUTH_TOKEN | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
-filesToDeleteAfterUpload | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
+sourcemaps.delete | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
+filesToDeleteAfterUpload | https://github.com/getsentry/sentry-javascript/blob/develop/CHANGELOG.md
 sourcemap | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
 sourcemaps | https://docs.sentry.io/platforms/javascript/guides/nuxt/sourcemaps.md
 ```

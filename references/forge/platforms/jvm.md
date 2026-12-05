@@ -67,11 +67,12 @@ The `spring-boot` fixture (`evals/fixtures/spring-boot`: `build.gradle.kts` with
 - Release string: the SDK reads env `SENTRY_RELEASE` by default. The docs say set `release` explicitly so it matches deploy integrations and source uploads. No git-derived default is stated for Java (Unconfirmed).
 - JVM has no source maps. Source context comes from a source bundle (`--type jvm`) matched to the event by a debug ID (UUID).
 - Gradle: `io.sentry.jvm.gradle` with `includeSourceContext = true` (disabled by default); the build must run `assemble`; token from env `SENTRY_AUTH_TOKEN`. Maven: `sentry-maven-plugin` goals `uploadSourceBundle` and `validateSdkDependencyVersions`; token from env, not committed.
-- Manual route (the docs' own commands):
+- Manual route (the docs' own commands, v4 CLI; v3: `sentry-cli debug-files ...`). Org and project come from the DSN; `SENTRY_ORG` and
+  `SENTRY_PROJECT` set them explicitly, `SENTRY_AUTH_TOKEN` gives the token:
 
 ```bash
-sentry-cli debug-files bundle-jvm --output <bundle-dir> --debug-id <UUID> <project-root>
-sentry-cli debug-files upload --type jvm <bundle-dir>
+sentry debug-files bundle-jvm --output <bundle-dir> --debug-id <UUID> <project-root>
+sentry debug-files upload --type jvm <bundle-dir>
 ```
 
 - The SDK must know the same UUID: `io.sentry.bundle-ids=<UUID>` in `sentry-debug-meta.properties` (resources), `bundle-ids=<UUID>` in `sentry.properties`, or `options.addBundleId("<UUID>")`.
@@ -163,7 +164,9 @@ onDiscard | https://docs.sentry.io/platforms/java/configuration/options/
 environment | https://docs.sentry.io/platforms/java/configuration/options/
 dsn | https://docs.sentry.io/platforms/java/configuration/options/
 SENTRY_AUTH_TOKEN | https://docs.sentry.io/platforms/java/source-context/
-SENTRY_PROPERTIES | https://docs.sentry.io/platforms/java/source-context/
+SENTRY_ORG | https://docs.sentry.io/platforms/java/source-context/
+SENTRY_PROJECT | https://docs.sentry.io/platforms/java/source-context/
+sentry debug-files bundle-jvm | https://docs.sentry.io/platforms/java/source-context/
 sentry-cli | https://docs.sentry.io/platforms/java/source-context/
 sentry-debug-meta.properties | https://docs.sentry.io/platforms/java/source-context/
 io.sentry.bundle-ids | https://docs.sentry.io/platforms/java/source-context/

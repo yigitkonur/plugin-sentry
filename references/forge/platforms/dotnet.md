@@ -57,14 +57,14 @@ ASP.NET Core reads the same keys from the `Sentry` section of `appsettings.json`
 | feedback | yes | `SentrySdk.CaptureFeedback`; ASP.NET and ASP.NET Core have feedback integrations |
 | ai | yes, experimental | `Sentry.Extensions.AI` needs `Microsoft.Extensions.AI.Abstractions` 9.7.0+; options carry the `Experimental.` prefix |
 | replay, flags | no | no replay or feature-flag page for .NET; matrix shows no integration |
-| debug files | yes | MSBuild `SentryUploadSymbols` / `SentryUploadSources`, or sentry-cli `debug-files upload` |
+| debug files | yes | MSBuild `SentryUploadSymbols` / `SentryUploadSources`, or `sentry debug-files upload` (v4 CLI; v3: `sentry-cli debug-files upload`) |
 
 ## Release and artifacts
 
 - Release string: `Release` reads `SENTRY_RELEASE` by default. Docs say the SDK tries to configure one automatically, but the derivation is not on the options page (Unconfirmed). Right: set explicitly or via `SENTRY_RELEASE` at deploy, equal to the release CI creates.
 - Debug files (PDBs, MSBuild route): `SentryUploadSymbols` defaults to `false`; set it `true` for Release builds. `SentryUploadSources` adds source context. Required: `SentryOrg`, `SentryProject`. Optional: `SentryUrl`, `SentryCreateRelease`, `SentrySetCommits`, `SentrySetCommitOptions`. `UseSentryCLI` defaults to `true`; `false` disables the bundled CLI, so nothing uploads.
-- Direct route (publish pipelines without the MSBuild targets): `sentry-cli debug-files upload -o <org> -p <project> <paths>`; `--wait` blocks until analysis finishes (`cli/dif`). Source maps do not apply to managed code.
-- Auth: CI sets `SENTRY_AUTH_TOKEN`; a workstation runs `sentry-cli login` (writes `~/.sentryclirc`). Docker: BuildKit `--secret id=sentry_auth_token,env=SENTRY_AUTH_TOKEN` on the build stage; in multi-stage builds publish with `--no-build --no-restore -p:UseSentryCLI=false`. `SentryAuthToken` and `SentryApiKey` exist; docs say keep them out of source and logs.
+- Direct route (publish pipelines without the MSBuild targets): `sentry debug-files upload bin/Release` (v4 CLI; v3: `sentry-cli debug-files upload -o <org> -p <project> <paths>`); `--wait` blocks until processing finishes (.NET upload page). Source maps do not apply to managed code.
+- Auth: CI sets `SENTRY_AUTH_TOKEN`; a workstation runs `sentry auth login` (v4; v3: `sentry-cli login`, which writes `~/.sentryclirc`). Docker: BuildKit `--secret id=sentry_auth_token,env=SENTRY_AUTH_TOKEN` on the build stage; in multi-stage builds publish with `--no-build --no-restore -p:UseSentryCLI=false`. `SentryAuthToken` and `SentryApiKey` exist; docs say keep them out of source and logs.
 
 ## Privacy
 
@@ -108,7 +108,7 @@ Use the real route. In the ASP.NET Core fixture, add one temporary action to `Co
 - https://docs.sentry.io/platforms/dotnet/crons/
 - https://docs.sentry.io/platforms/dotnet/user-feedback/
 - https://docs.sentry.io/platforms/dotnet/tracing/instrumentation/ai-agents-module/
-- https://docs.sentry.io/cli/dif/
+- https://docs.sentry.io/platforms/dotnet/data-management/debug-files/upload/
 
 ## Identifiers
 ```identifiers
@@ -170,8 +170,9 @@ sentry_auth_token | https://docs.sentry.io/platforms/dotnet/configuration/msbuil
 -p:UseSentryCLI=false | https://docs.sentry.io/platforms/dotnet/configuration/msbuild/
 --no-build | https://docs.sentry.io/platforms/dotnet/configuration/msbuild/
 --no-restore | https://docs.sentry.io/platforms/dotnet/configuration/msbuild/
-sentry-cli debug-files upload | https://docs.sentry.io/cli/dif/
---wait | https://docs.sentry.io/cli/dif/
+sentry debug-files upload | https://docs.sentry.io/platforms/dotnet/data-management/debug-files/upload/
+sentry auth login | https://docs.sentry.io/platforms/dotnet/data-management/debug-files/upload/
+--wait | https://docs.sentry.io/platforms/dotnet/data-management/debug-files/upload/
 ```
 
 ## Unconfirmed

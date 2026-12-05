@@ -51,7 +51,7 @@ A command-line tool or LaunchAgent must `SentrySDK.flush(timeout:)` / `close()` 
 | crashes (Mach/signal/C++/ObjC) | yes | |
 | uncaught `NSException` | **opt-in** | `enableUncaughtNSExceptionReporting`; macOS only (`#if os(macOS)`), needs swizzling (`enableSwizzling`); never together with the `SentryCrashExceptionApplication` principal class |
 | app hangs | V1 only, deprecated | V2 is iOS/tvOS only; pause/resume around permission dialogs |
-| MetricKit | yes, macOS 12+ | `enableMetricKit` defaults to false; delivers hang, CPU-exception and disk-write diagnostics only (not crashes, thermal or fatal terminations) |
+| MetricKit | yes, macOS 12+ | `enableMetricKit` defaults to false; it captures hang, CPU-exception and disk-write diagnostics. Since 9.32.0 `options.experimental.metrickit.enabledDiagnosticReports` also selects app launch, crash and memory-exception reports, and metric reports become Application Metrics |
 | tracing: network, file I/O, Core Data | yes | NSData swizzling stops working on macOS 15: use the `...WithSentryTracing` file APIs |
 | app start, UIViewController, TTID/TTFD, user-interaction tracing | **no** | Mac Catalyst only; `waitForFullDisplay` is a compile error |
 | UI profiling | yes | via `configureProfiling` |
@@ -125,7 +125,8 @@ enableSwizzling | https://docs.sentry.io/platforms/apple/configuration/options/
 enableAppHangTracking | https://docs.sentry.io/platforms/apple/configuration/options/
 pauseAppHangTracking | https://docs.sentry.io/platforms/apple/guides/macos/configuration/app-hangs/
 resumeAppHangTracking | https://docs.sentry.io/platforms/apple/guides/macos/configuration/app-hangs/
-enableMetricKit | https://docs.sentry.io/platforms/apple/guides/macos/configuration/metric-kit/
+enableMetricKit | https://docs.sentry.io/platforms/apple/guides/macos/metric-kit/diagnostic-reports/
+enabledDiagnosticReports | https://docs.sentry.io/platforms/apple/guides/macos/metric-kit/diagnostic-reports/
 configureProfiling | https://docs.sentry.io/platforms/apple/configuration/options/
 sessionSampleRate | https://docs.sentry.io/platforms/apple/configuration/options/
 releaseName | https://docs.sentry.io/platforms/apple/configuration/options/

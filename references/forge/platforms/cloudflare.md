@@ -53,7 +53,7 @@ Columns: v10 is N-1, v11 is the current major (N). Only options the docs list fo
 | metrics | yes | Verify page has an "Application Metrics" step; `beforeSendMetric` hook (options page) |
 | debug files | yes | Source maps only: `upload_source_maps` in wrangler config plus the sourcemaps route. See Release and artifacts. |
 | ai | yes, Agents SDK only | `instrumentAgentWithSentry` (10.69.0+); content capture via `dataCollection.genAI`. Other AI clients: unconfirmed. |
-| profiling | unconfirmed | Options page lists `profileSessionSampleRate` and `profileLifecycle` for Cloudflare, but no Cloudflare profiling page was fetched |
+| profiling | no | The Cloudflare options page no longer lists any profiling option (read 2026-12-05) and the guide has no profiling page: do not add profiling to a Worker |
 | replay | unconfirmed | No replay page in the Cloudflare guide; a Worker renders no DOM |
 | crons | unconfirmed | Fixture has `triggers.crons` and a `scheduled` handler; no Workers cron page was fetched |
 | feedback | unconfirmed | No Cloudflare feedback page fetched |
@@ -153,8 +153,6 @@ SENTRY_RELEASE | https://docs.sentry.io/platforms/javascript/guides/cloudflare/c
 tracesSampleRate | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
 tracesSampler | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
 traceLifecycle | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
-profileSessionSampleRate | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
-profileLifecycle | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
 beforeSendLog | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
 beforeSendMetric | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md
 dataCollection | https://docs.sentry.io/platforms/javascript/guides/cloudflare/configuration/options.md

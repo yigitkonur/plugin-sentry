@@ -104,7 +104,7 @@ screenshotStrategy | https://docs.sentry.io/platforms/android/session-replay.md
 mobileReplayIntegration | https://docs.sentry.io/platforms/react-native/session-replay.md
 browserReplayIntegration | https://docs.sentry.io/platforms/react-native/session-replay.md
 maskAllVectors | https://docs.sentry.io/platforms/react-native/session-replay.md
-maskAssetImages | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay.md
+maskAssetImages | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay/privacy.md
 ```
 
 ## Unconfirmed

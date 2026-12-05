@@ -149,7 +149,7 @@ attachScreenshot | https://docs.sentry.io/platforms/dart/guides/flutter/configur
 attachViewHierarchy | https://docs.sentry.io/platforms/dart/guides/flutter/configuration/options/
 sessionSampleRate | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay/
 onErrorSampleRate | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay/
-maskAssetImages | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay/
+maskAssetImages | https://docs.sentry.io/platforms/dart/guides/flutter/session-replay/privacy/
 Sentry.logger | https://docs.sentry.io/platforms/dart/guides/flutter/
 Sentry.metrics | https://docs.sentry.io/platforms/dart/guides/flutter/
 SentryFeedbackForm | https://docs.sentry.io/platforms/dart/guides/flutter/user-feedback/
